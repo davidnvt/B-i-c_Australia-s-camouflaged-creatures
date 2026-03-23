@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Australia's camouflaged creatures | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.85rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.6rem 2rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.6rem 1.5rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.75rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem 0 1rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.4rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.5rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.7rem; padding: 3px 10px; border-radius: 40px; background: white; }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 320px; max-width: 85vw; font-size: 0.75rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        .dynamic-tooltip i { font-size: 0.65rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.7rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.9rem; line-height: 1.65; color: #1f2f3c; margin-bottom: 1.2rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.75rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 12px 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 10px 10px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .vocab-table tr:hover td { background: #f8fbfe; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; margin-left: 6px; }
+        .quiz-card { background: white; border-radius: 22px; margin-bottom: 22px; padding: 1rem 1.2rem; border: 1px solid #eef2f8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02); transition: all 0.2s ease; }
+        .opt { display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0; background: #ffffff; border: 1.5px solid #e2e9f0; border-radius: 50px; font-weight: 500; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+        .opt:hover:not(:disabled) { background: #eef6fc; border-color: #7fbbd3; transform: scale(0.98); }
+        .correct { background: #d9f0e3 !important; border-color: #2c9c6e !important; }
+        .wrong { background: #ffe6ea !important; border-color: #e06c7c !important; }
+        .explanation { margin-top: 0.8rem; background: #f2f6f9; border-radius: 18px; padding: 10px 14px; font-size: 0.75rem; border-left: 4px solid #2c9c6e; display: none; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 8px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 8px 15px; margin-bottom: 18px; text-align: center; font-size: 0.8rem; font-weight: 500; display: inline-block; width: 100%; }
+        .section-title { font-size: 1.1rem; font-weight: 700; margin: 20px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .matching-grid { display: flex; flex-direction: column; gap: 12px; margin: 15px 0; }
+        .match-row { display: flex; flex-direction: column; background: #f8fafc; padding: 8px 12px; border-radius: 16px; }
+        .match-row-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .match-word { font-weight: 700; width: 110px; color: #1e5f7a; }
+        .match-select { flex: 1; padding: 8px 12px; border-radius: 40px; border: 1.5px solid #e2e9f0; background: white; font-size: 0.8rem; cursor: pointer; }
+        .match-detail { margin-top: 8px; padding: 8px; background: #eef2f9; border-radius: 12px; font-size: 0.7rem; display: none; }
+        .match-detail.show { display: block; }
+        .matching-submit { background: #2c9c6e; color: white; border: none; padding: 8px 20px; border-radius: 40px; margin-top: 10px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .fill-blank { margin: 12px 0; padding: 8px; background: #f8fafc; border-radius: 16px; }
+        .fill-select { padding: 6px 12px; border-radius: 30px; border: 1.5px solid #e2e9f0; background: white; font-size: 0.8rem; margin-left: 8px; cursor: pointer; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-leaf"></i> Australia's camouflaged creatures</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- ORIGINAL READING PASSAGE – FULL, UNCHANGED -->
+        <p><strong>A.</strong> Most <span class="v b1" data-word="species" data-level="b1">species</span> use <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> to some <span class="v b1" data-word="extent" data-level="b1">extent</span>. If they are <span class="v b2" data-word="convincing" data-level="b2">convincing</span>, they <span class="v b1" data-word="survive" data-level="b1">survive</span> to pass their <span class="v b2" data-word="genes" data-level="b2">genes</span> on to future generations. After generations of <span class="v b2" data-word="natural selection" data-level="b2">natural selection</span>, animals can develop <span class="v b2" data-word="astonishingly" data-level="b2">astonishingly</span> complex <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> techniques, <span class="v b2" data-word="manipulating" data-level="b2">manipulating</span> shape, colour and movement. ‘The <span class="v b2" data-word="principle" data-level="b2">principle</span> of <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> is to make it <span class="v c1" data-word="economically unviable" data-level="c1">economically unviable</span> for a <span class="v b2" data-word="predator" data-level="b2">predator</span> to <span class="v b2" data-word="pursue" data-level="b2">pursue</span> a <span class="v b1" data-word="particular" data-level="b1">particular</span> <span class="v b1" data-word="species" data-level="b1">species</span> of <span class="v b2" data-word="prey" data-level="b2">prey</span>.’ explains Professor Mark Elgar, of the University of Melbourne. ‘<span class="v b2" data-word="camouflage" data-level="b2">Camouflage</span> increases the search time and, <span class="v b2" data-word="as a consequence" data-level="b2">as a consequence</span>, the <span class="v b2" data-word="predator" data-level="b2">predator</span> will simply target another <span class="v b1" data-word="species" data-level="b1">species</span>, either because it doesn’t see the <span class="v b2" data-word="camouflaged" data-level="b2">camouflaged</span> individual or it just finds something more obvious to do.</p>
+        <p><strong>B.</strong> The easiest way for an animal to <span class="v b2" data-word="disguise" data-level="b2">disguise</span> itself is to be <span class="v b2" data-word="invisible" data-level="b2">invisible</span> in its surroundings. <span class="v b2" data-word="To that end" data-level="b2">To that end</span>, <span class="v b2" data-word="stick and leaf insects" data-level="b2">stick and leaf insects</span> have <span class="v b2" data-word="evolved" data-level="b2">evolved</span> complex <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> to hide themselves from <span class="v b2" data-word="predators" data-level="b2">predators</span>. Many have the <span class="v b2" data-word="texture" data-level="b2">texture</span> of <span class="v b1" data-word="sticks" data-level="b1">sticks</span> or dry leaves, while others <span class="v b2" data-word="imitate" data-level="b2">imitate</span> <span class="v b2" data-word="living foliage" data-level="b2">living foliage</span>, even the <span class="v b2" data-word="veins" data-level="b2">veins</span> in a leaf. Some insects develop <span class="v b2" data-word="blemishes" data-level="b2">blemishes</span> to match the <span class="v b1" data-word="spots" data-level="b1">spots</span> caused by disease. A <span class="v b2" data-word="convincing" data-level="b2">convincing</span> <span class="v b2" data-word="appearance" data-level="b2">appearance</span> only works if its owner also acts the part, so during the day the creature using this type of <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> keeps <span class="v b2" data-word="motionless" data-level="b2">motionless</span>, or <span class="v b1" data-word="sways" data-level="b1">sways</span> like a dead leaf in the <span class="v b1" data-word="breeze" data-level="b1">breeze</span>. If <span class="v b2" data-word="disturbed" data-level="b2">disturbed</span>, it falls to the ground and <span class="v b1" data-word="stays still" data-level="b1">stays still</span>. <span class="v b2" data-word="Entomologist" data-level="b2">Entomologist</span> Paul Zborowski, who has spent decades photographing <span class="v c1" data-word="inconspicuous" data-level="c1">inconspicuous</span> <span class="v b1" data-word="creatures" data-level="b1">creatures</span>, rates the desert insects of Central Australia as the most convincingly <span class="v b2" data-word="disguised" data-level="b2">disguised</span> creatures he's seen. ‘It's an <span class="v b2" data-word="incredibly" data-level="b2">incredibly</span> old habitat so the creatures have had a long time to <span class="v b2" data-word="adapt" data-level="b2">adapt</span>,' Zborowski explains. Most of them behave like <span class="v b1" data-word="stones" data-level="b1">stones</span> and don't move all day feeding only at night.</p>
+        <p><strong>C.</strong> A tawny frogmouth sitting <span class="v b2" data-word="motionless" data-level="b2">motionless</span> on a <span class="v b1" data-word="stump" data-level="b1">stump</span> also illustrates the importance of pairing a <span class="v b2" data-word="persuasive" data-level="b2">persuasive</span> <span class="v b2" data-word="costume" data-level="b2">costume</span> with behaviour. Professor Gisela Kaplan of the University of New England, in Australia, says the frogmouth's skill at <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> is learned behaviour. While <span class="v b2" data-word="adopting a pose" data-level="b2">adopting a pose</span> may be a <span class="v b2" data-word="reflex" data-level="b2">reflex</span> of the bird, and can be observed in a <span class="v b2" data-word="hatchling" data-level="b2">hatchling</span>’s first week, the ability to choose a <span class="v b2" data-word="backdrop" data-level="b2">backdrop</span> which matches its colouration does not develop for 4 - 6 months. When the chicks <span class="v b1" data-word="land" data-level="b1">land</span>, they are usually highly <span class="v b2" data-word="conspicuous" data-level="b2">conspicuous</span>, and their parents try to signal to them to move to a safe location.</p>
+        <p><strong>D.</strong> Fixed <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> is only good against a <span class="v b2" data-word="relatively" data-level="b2">relatively</span> unchanging environment, so some animals, such as the <span class="v b2" data-word="cuttlefish" data-level="b2">cuttlefish</span>, have <span class="v b2" data-word="evolved" data-level="b2">evolved</span> an <span class="v c1" data-word="adaptable" data-level="c1">adaptable</span> <span class="v b2" data-word="disguise" data-level="b2">disguise</span>. The <span class="v b2" data-word="cuttlefish" data-level="b2">cuttlefish</span> can almost <span class="v b2" data-word="instantly" data-level="b2">instantly</span> change its colour, <span class="v b2" data-word="pattern" data-level="b2">pattern</span> and <span class="v b2" data-word="texture" data-level="b2">texture</span> to match its surroundings, using specialised <span class="v b2" data-word="cells" data-level="b2">cells</span> and <span class="v b2" data-word="muscles" data-level="b2">muscles</span>. On Queensland's <span class="v b2" data-word="reefs" data-level="b2">reefs</span>, scientists have been studying another ocean <span class="v b2" data-word="dweller" data-level="b2">dweller</span> that uses colour change, although not to <span class="v b2" data-word="blend into" data-level="b2">blend into</span> the surroundings. Dr Karen Cheney, from the University of Queensland, says the bluestriped <span class="v b2" data-word="fangblenny" data-level="b2">fangblenny</span> <span class="v b2" data-word="alters" data-level="b2">alters</span> its colouration to <span class="v b2" data-word="mimic" data-level="b2">mimic</span> other species of fish, allowing it to travel with them and benefit from safety in numbers. Its most impressive <span class="v b2" data-word="impersonation" data-level="b2">impersonation</span> is of the black-with-neon-blue striped cleaner wrasse which eats the <span class="v b2" data-word="parasites" data-level="b2">parasites</span> on larger fish. Not only does the fangblenny benefit from the reduced <span class="v b2" data-word="predation" data-level="b2">predation</span> that comes with the wrasse’s beneficial relationships with other fish, but the <span class="v b2" data-word="disguise" data-level="b2">disguise</span> also lets it get closer to prey. It <span class="v b2" data-word="darts out" data-level="b2">darts out</span> from the safety of the wrasse’s cleaning station to <span class="v b1" data-word="nip" data-level="b1">nip</span> at <span class="v b2" data-word="unsuspecting" data-level="b2">unsuspecting</span> fish passing by but doesn't attack those coming to be cleaned.</p>
+        <p><strong>E.</strong> The most famous form of <span class="v b2" data-word="mimicry" data-level="b2">mimicry</span>, however, is for <span class="v b2" data-word="defence" data-level="b2">defence</span>, not attack, Batesian <span class="v b2" data-word="mimicry" data-level="b2">mimicry</span> refers to animals that gain protection from <span class="v b2" data-word="predators" data-level="b2">predators</span> by imitating a dangerous organism, often using <span class="v b2" data-word="conspicuous" data-level="b2">conspicuous</span> colours. The nineteenth-century naturalist Henry Bates first suggested this <span class="v b2" data-word="camouflage" data-level="b2">camouflage</span> technique after noticing that several Amazonian butterfly species looked the same. The technique was later called after him. In Australian waters, the harmless harlequin snake eel sports the same black and white <span class="v b2" data-word="bandings" data-level="b2">bandings</span> as the highly <span class="v b2" data-word="toxic" data-level="b2">toxic</span>, yellow-lipped sea krait, ensuring no <span class="v b2" data-word="predator" data-level="b2">predator</span> will attack. However, the success of Batesian <span class="v b2" data-word="mimicry" data-level="b2">mimicry</span> depends on the ratio of <span class="v b2" data-word="mimics" data-level="b2">mimics</span> to originals. If a <span class="v b2" data-word="predator" data-level="b2">predator</span> <span class="v b2" data-word="encounters" data-level="b2">encounters</span> too many that are <span class="v b2" data-word="edible" data-level="b2">edible</span>, it will just assume none of the animals with those markings are dangerous, explains Martyn Robinson, an educational naturalist with the Australian Museum.</p>
+        <p><strong>F.</strong> An <span class="v b2" data-word="imitation" data-level="b2">imitation</span> of a more dangerous creature needn’t be exact, just enough to make potential <span class="v b2" data-word="predators" data-level="b2">predators</span> <span class="v b2" data-word="hesitate" data-level="b2">hesitate</span>. The hawk moth caterpillar has markings <span class="v b2" data-word="resembling" data-level="b2">resembling</span> a snake’s eyes on its <span class="v b2" data-word="abdomen" data-level="b2">abdomen</span>. When <span class="v b2" data-word="confronted" data-level="b2">confronted</span>, the caterpillar pulls its head in and the eyes’ flash open. Whether the potential <span class="v b2" data-word="predator" data-level="b2">predator</span> thinks it has seen a snake, or is simply <span class="v b2" data-word="startled" data-level="b2">startled</span> is unclear, but the outcome is that the caterpillar lives to see another day.</p>
+        <p><strong>G.</strong> In Queensland's Tablelands, the <span class="v b2" data-word="chameleon gecko" data-level="b2">chameleon gecko</span> has another way of making <span class="v b2" data-word="predators" data-level="b2">predators</span> hesitate. Its body is brown, but its tail is banded in black and white. Robinson explains that if attacked, the chameleon gecko will drop off its tail, which will <span class="v b2" data-word="wriggle around" data-level="b2">wriggle around</span> on the ground. Many lizards do this, but in the case of the chameleon gecko the tail bones actually <span class="v b2" data-word="rub against" data-level="b2">rub against</span> one another, so it <span class="v b2" data-word="squeaks" data-level="b2">squeaks</span>. ‘The <span class="v b2" data-word="predator" data-level="b2">predator</span> is, of course, thoroughly <span class="v b2" data-word="absorbed" data-level="b2">absorbed</span> by this black-and-white-striped, wriggling, squeaking thing on the ground, and the gecko can <span class="v b2" data-word="sneak away" data-level="b2">sneak away</span>,’ Robinson says, It's a one-time-only trick: the regrown tail is brown, the same as the gecko's body. Such <span class="v c1" data-word="precise" data-level="c1">precise</span> <span class="v b2" data-word="disguise" data-level="b2">disguise</span> and <span class="v b2" data-word="elaborate" data-level="b2">elaborate</span> trickery illustrate the limitless possibilities of nature. But, as Robinson points out, only the most successful illusionists are here to tell the tale.</p>
+
+        <!-- FULL VOCABULARY TABLE -->
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> MASTERY SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 50</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.4rem; margin-bottom: 0.3rem;"><i class="fas fa-question-circle"></i> Vocabulary Mastery Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ======================= FULL VOCABULARY DATABASE (all highlighted words) =======================
+    const fullVocabulary = [
+        { w: "species", lvl: "b1", en: "a group of living organisms capable of interbreeding", vn: "Loài", syn: "type, kind, breed", ipa: "/ˈspiː.ʃiːz/" },
+        { w: "camouflage", lvl: "b2", en: "the act of hiding by blending into surroundings", vn: "Ngụy trang", syn: "disguise, concealment", ipa: "/ˈkæm.ə.flɑːʒ/" },
+        { w: "extent", lvl: "b1", en: "the degree or scope to which something applies", vn: "Mức độ", syn: "degree, scope", ipa: "/ɪkˈstent/" },
+        { w: "convincing", lvl: "b2", en: "capable of causing someone to believe", vn: "Thuyết phục", syn: "persuasive, credible", ipa: "/kənˈvɪn.sɪŋ/" },
+        { w: "survive", lvl: "b1", en: "continue to live or exist", vn: "Sống sót", syn: "live, endure", ipa: "/səˈvaɪv/" },
+        { w: "genes", lvl: "b2", en: "units of heredity", vn: "Gen", syn: "DNA, hereditary units", ipa: "/dʒiːnz/" },
+        { w: "astonishingly", lvl: "b2", en: "in a way that causes great surprise", vn: "Đáng kinh ngạc", syn: "amazingly, remarkably", ipa: "/əˈstɒn.ɪ.ʃɪŋ.li/" },
+        { w: "manipulating", lvl: "b2", en: "controlling or influencing skillfully", vn: "Thao tác, điều khiển", syn: "handling, controlling", ipa: "/məˈnɪp.jə.leɪ.tɪŋ/" },
+        { w: "principle", lvl: "b2", en: "a fundamental truth or proposition", vn: "Nguyên tắc", syn: "rule, concept", ipa: "/ˈprɪn.sə.pəl/" },
+        { w: "economically unviable", lvl: "c1", en: "not profitable or worthwhile from a cost perspective", vn: "Không khả thi về mặt kinh tế", syn: "unprofitable, unsustainable", ipa: "phrase" },
+        { w: "predator", lvl: "b2", en: "animal that hunts other animals", vn: "Động vật săn mồi", syn: "hunter, carnivore", ipa: "/ˈpred.ə.tər/" },
+        { w: "pursue", lvl: "b2", en: "follow in order to catch or attack", vn: "Theo đuổi", syn: "chase, follow", ipa: "/pəˈsjuː/" },
+        { w: "particular", lvl: "b1", en: "specific, distinct", vn: "Cụ thể, riêng biệt", syn: "specific, certain", ipa: "/pəˈtɪk.jə.lər/" },
+        { w: "prey", lvl: "b2", en: "an animal that is hunted and killed by another", vn: "Con mồi", syn: "quarry, victim", ipa: "/preɪ/" },
+        { w: "as a consequence", lvl: "b2", en: "as a result", vn: "Kết quả là", syn: "therefore, thus", ipa: "phrase" },
+        { w: "camouflaged", lvl: "b2", en: "hidden by camouflage", vn: "Được ngụy trang", syn: "disguised, concealed", ipa: "/ˈkæm.ə.flɑːʒd/" },
+        { w: "disguise", lvl: "b2", en: "alter appearance to hide identity", vn: "Cải trang", syn: "mask, conceal", ipa: "/dɪsˈɡaɪz/" },
+        { w: "invisible", lvl: "b2", en: "unable to be seen", vn: "Vô hình", syn: "hidden, unseen", ipa: "/ɪnˈvɪz.ə.bəl/" },
+        { w: "to that end", lvl: "b2", en: "for that purpose", vn: "Với mục đích đó", syn: "for that reason", ipa: "phrase" },
+        { w: "stick and leaf insects", lvl: "b2", en: "insects that resemble sticks or leaves", vn: "Côn trùng que và lá", syn: "phasmids, walking sticks", ipa: "phrase" },
+        { w: "evolved", lvl: "b2", en: "developed gradually", vn: "Tiến hóa", syn: "developed, adapted", ipa: "/ɪˈvɒlvd/" },
+        { w: "texture", lvl: "b2", en: "feel or appearance of a surface", vn: "Kết cấu", syn: "fabric, grain", ipa: "/ˈteks.tʃər/" },
+        { w: "sticks", lvl: "b1", en: "thin pieces of wood", vn: "Cành cây, que", syn: "twigs, branches", ipa: "/stɪks/" },
+        { w: "imitate", lvl: "b2", en: "copy or mimic", vn: "Bắt chước", syn: "copy, emulate", ipa: "/ˈɪm.ɪ.teɪt/" },
+        { w: "living foliage", lvl: "b2", en: "green leaves of plants", vn: "Tán lá sống", syn: "greenery, leaves", ipa: "phrase" },
+        { w: "veins", lvl: "b2", en: "vascular structures in leaves", vn: "Gân lá", syn: "nerves, ribs", ipa: "/veɪnz/" },
+        { w: "blemishes", lvl: "b2", en: "small marks or flaws", vn: "Vết nhơ, đốm", syn: "marks, imperfections", ipa: "/ˈblem.ɪ.ʃɪz/" },
+        { w: "spots", lvl: "b1", en: "small round marks", vn: "Đốm, chấm", syn: "dots, marks", ipa: "/spɒts/" },
+        { w: "appearance", lvl: "b2", en: "the way something looks", vn: "Ngoại hình", syn: "look, aspect", ipa: "/əˈpɪə.rəns/" },
+        { w: "motionless", lvl: "b2", en: "not moving", vn: "Bất động", syn: "still, stationary", ipa: "/ˈməʊ.ʃən.ləs/" },
+        { w: "sways", lvl: "b1", en: "moves slowly side to side", vn: "Đu đưa", syn: "rocks, swings", ipa: "/sweɪz/" },
+        { w: "breeze", lvl: "b1", en: "a gentle wind", vn: "Gió nhẹ", syn: "wind, zephyr", ipa: "/briːz/" },
+        { w: "disturbed", lvl: "b2", en: "interrupted or interfered with", vn: "Bị quấy rầy", syn: "interrupted, bothered", ipa: "/dɪˈstɜːbd/" },
+        { w: "stays still", lvl: "b1", en: "remains without moving", vn: "Ở yên", syn: "remains motionless", ipa: "phrase" },
+        { w: "entomologist", lvl: "b2", en: "scientist who studies insects", vn: "Nhà côn trùng học", syn: "insect expert", ipa: "/ˌen.təˈmɒl.ə.dʒɪst/" },
+        { w: "creatures", lvl: "b1", en: "living beings, animals", vn: "Sinh vật", syn: "animals, beings", ipa: "/ˈkriː.tʃəz/" },
+        { w: "inconspicuous", lvl: "c1", en: "not easily noticed", vn: "Không dễ thấy", syn: "unobtrusive, subtle", ipa: "/ˌɪn.kənˈspɪk.ju.əs/" },
+        { w: "incredibly", lvl: "b2", en: "extremely, unbelievably", vn: "Cực kỳ", syn: "extremely, very", ipa: "/ɪnˈkred.ə.bli/" },
+        { w: "adapt", lvl: "b2", en: "adjust to new conditions", vn: "Thích nghi", syn: "adjust, modify", ipa: "/əˈdæpt/" },
+        { w: "stones", lvl: "b1", en: "small rocks", vn: "Đá", syn: "rocks, pebbles", ipa: "/stəʊnz/" },
+        { w: "disguised", lvl: "b2", en: "having appearance altered", vn: "Được cải trang", syn: "masked, hidden", ipa: "/dɪsˈɡaɪzd/" },
+        { w: "reflex", lvl: "b2", en: "automatic response", vn: "Phản xạ", syn: "instinct, reaction", ipa: "/ˈriː.fleks/" },
+        { w: "conspicuous", lvl: "b2", en: "easily seen, noticeable", vn: "Dễ thấy, nổi bật", syn: "obvious, prominent", ipa: "/kənˈspɪk.ju.əs/" },
+        { w: "adaptable", lvl: "c1", en: "able to adjust to new conditions", vn: "Có khả năng thích nghi", syn: "flexible, versatile", ipa: "/əˈdæp.tə.bəl/" },
+        { w: "mimic", lvl: "b2", en: "copy closely", vn: "Bắt chước", syn: "imitate, ape", ipa: "/ˈmɪm.ɪk/" },
+        { w: "impersonation", lvl: "b2", en: "pretending to be another", vn: "Sự đóng giả", syn: "imitation, portrayal", ipa: "/ɪmˌpɜː.sənˈeɪ.ʃən/" },
+        { w: "parasites", lvl: "b2", en: "organisms living on host", vn: "Ký sinh trùng", syn: "leeches, pests", ipa: "/ˈpær.ə.saɪts/" },
+        { w: "predation", lvl: "b2", en: "act of preying", vn: "Sự săn mồi", syn: "hunting, killing", ipa: "/prɪˈdeɪ.ʃən/" },
+        { w: "mimicry", lvl: "b2", en: "close external resemblance", vn: "Sự bắt chước (sinh học)", syn: "imitation, copying", ipa: "/ˈmɪm.ɪ.kri/" },
+        { w: "toxic", lvl: "b2", en: "poisonous", vn: "Độc hại", syn: "poisonous, venomous", ipa: "/ˈtɒk.sɪk/" },
+        { w: "mimics", lvl: "b2", en: "organisms that imitate others", vn: "Loài bắt chước", syn: "imitators, copycats", ipa: "/ˈmɪm.ɪks/" },
+        { w: "imitation", lvl: "b2", en: "copy of something", vn: "Sự bắt chước", syn: "copy, replica", ipa: "/ˌɪm.ɪˈteɪ.ʃən/" },
+        { w: "natural selection", lvl: "b2", en: "process where organisms better adapted survive", vn: "Chọn lọc tự nhiên", syn: "evolutionary adaptation", ipa: "phrase" },
+        { w: "relatively", lvl: "b2", en: "in comparison with something else", vn: "Tương đối", syn: "comparatively, somewhat", ipa: "/ˈrel.ə.tɪv.li/" },
+        { w: "cuttlefish", lvl: "b2", en: "marine mollusk that can change color", vn: "Mực nang", syn: "cephalopod", ipa: "/ˈkʌt.əl.fɪʃ/" },
+        { w: "instantly", lvl: "b2", en: "immediately, without delay", vn: "Ngay lập tức", syn: "immediately, at once", ipa: "/ˈɪn.stənt.li/" },
+        { w: "pattern", lvl: "b2", en: "repeated decorative design", vn: "Hoa văn, mẫu", syn: "design, motif", ipa: "/ˈpæt.ən/" },
+        { w: "cells", lvl: "b2", en: "basic structural units of living organisms", vn: "Tế bào", syn: "units, organisms", ipa: "/selz/" },
+        { w: "muscles", lvl: "b2", en: "tissues that produce movement", vn: "Cơ bắp", syn: "tissues, sinews", ipa: "/ˈmʌs.əlz/" },
+        { w: "reefs", lvl: "b2", en: "ridges of coral or rock under water", vn: "Rạn san hô", syn: "shoals, ridges", ipa: "/riːfs/" },
+        { w: "dweller", lvl: "b2", en: "a person or animal that lives in a specified place", vn: "Cư dân", syn: "inhabitant, resident", ipa: "/ˈdwel.ər/" },
+        { w: "blend into", lvl: "b2", en: "to mix or merge with surroundings", vn: "Hòa vào", syn: "merge with, assimilate", ipa: "phrase" },
+        { w: "fangblenny", lvl: "b2", en: "a type of fish with fang-like teeth", vn: "Cá răng nanh", syn: "blenny species", ipa: "/ˈfæŋ.blen.i/" },
+        { w: "alters", lvl: "b2", en: "changes or modifies", vn: "Thay đổi", syn: "changes, modifies", ipa: "/ˈɔːl.təz/" },
+        { w: "darts out", lvl: "b2", en: "moves suddenly and quickly outward", vn: "Phóng ra", syn: "dashes out, shoots out", ipa: "phrase" },
+        { w: "nip", lvl: "b1", en: "to bite or pinch lightly", vn: "Cắn nhẹ", syn: "bite, peck", ipa: "/nɪp/" },
+        { w: "unsuspecting", lvl: "b2", en: "not aware of potential danger", vn: "Không nghi ngờ", syn: "trusting, unaware", ipa: "/ˌʌn.səˈspek.tɪŋ/" },
+        { w: "stump", lvl: "b1", en: "the remaining part of a tree trunk after the rest is cut down", vn: "Gốc cây", syn: "base, remnant", ipa: "/stʌmp/" },
+        { w: "persuasive", lvl: "b2", en: "good at convincing others to do or believe something", vn: "Thuyết phục", syn: "convincing, compelling", ipa: "/pəˈsweɪ.sɪv/" },
+        { w: "costume", lvl: "b2", en: "a set of clothes worn to look like something else", vn: "Trang phục", syn: "outfit, attire", ipa: "/ˈkɒs.tjuːm/" },
+        { w: "adopting a pose", lvl: "b2", en: "taking a particular position or stance", vn: "Tạo dáng", syn: "striking a pose", ipa: "phrase" },
+        { w: "hatchling", lvl: "b2", en: "a young animal that has recently hatched from an egg", vn: "Con non mới nở", syn: "chick, newborn", ipa: "/ˈhætʃ.lɪŋ/" },
+        { w: "backdrop", lvl: "b2", en: "the scenery or background behind something", vn: "Phông nền", syn: "background, setting", ipa: "/ˈbæk.drɒp/" },
+        { w: "land", lvl: "b1", en: "to come down to the ground after flying", vn: "Đáp xuống, hạ cánh", syn: "alight, touch down", ipa: "/lænd/" },
+        { w: "defence", lvl: "b2", en: "the action of defending from attack", vn: "Sự phòng thủ", syn: "protection, safeguard", ipa: "/dɪˈfens/" },
+        { w: "bandings", lvl: "b2", en: "strips of colour or markings", vn: "Các sọc, vằn", syn: "stripes, markings", ipa: "/ˈbæn.dɪŋz/" },
+        { w: "encounters", lvl: "b2", en: "meets or experiences unexpectedly", vn: "Bắt gặp, đối mặt", syn: "meets, faces", ipa: "/ɪnˈkaʊn.təz/" },
+        { w: "edible", lvl: "b2", en: "safe to eat", vn: "Có thể ăn được", syn: "eatable, consumable", ipa: "/ˈed.ə.bəl/" },
+        { w: "hesitate", lvl: "b2", en: "pause before doing something, often due to uncertainty", vn: "Do dự, ngần ngại", syn: "waver, delay", ipa: "/ˈhez.ɪ.teɪt/" },
+        { w: "resembling", lvl: "b2", en: "looking like or being similar to", vn: "Giống như", syn: "similar to, like", ipa: "/rɪˈzem.bəl.ɪŋ/" },
+        { w: "abdomen", lvl: "b2", en: "the part of an insect's body behind the thorax", vn: "Bụng (của côn trùng)", syn: "belly, stomach", ipa: "/ˈæb.də.mən/" },
+        { w: "confronted", lvl: "b2", en: "faced or encountered directly", vn: "Đối mặt", syn: "faced, encountered", ipa: "/kənˈfrʌn.tɪd/" },
+        { w: "startled", lvl: "b2", en: "suddenly surprised or frightened", vn: "Giật mình, hoảng hốt", syn: "alarmed, shocked", ipa: "/ˈstɑː.təld/" },
+        { w: "chameleon gecko", lvl: "b2", en: "a type of gecko that can change color", vn: "Tắc kè hoa", syn: "color-changing lizard", ipa: "phrase" },
+        { w: "wriggle around", lvl: "b2", en: "twist and turn with small movements", vn: "Quằn quại", syn: "squirm, wiggle", ipa: "phrase" },
+        { w: "rub against", lvl: "b2", en: "press and move back and forth on a surface", vn: "Cọ xát vào", syn: "scratch against, scrape", ipa: "phrase" },
+        { w: "squeaks", lvl: "b2", en: "makes a short, high-pitched sound", vn: "Kêu chít chít", syn: "peeps, screeches", ipa: "/skwiːks/" },
+        { w: "absorbed", lvl: "b2", en: "fully engaged or engrossed", vn: "Bị thu hút hoàn toàn", syn: "engrossed, captivated", ipa: "/əbˈzɔːbd/" },
+        { w: "sneak away", lvl: "b2", en: "leave quietly and secretly", vn: "Lén lút rời đi", syn: "slip away, escape unnoticed", ipa: "phrase" },
+        { w: "precise", lvl: "c1", en: "exact, accurate", vn: "Chính xác", syn: "exact, meticulous", ipa: "/prɪˈsaɪs/" },
+        { w: "elaborate", lvl: "b2", en: "involving many carefully arranged parts", vn: "Cầu kỳ, tỉ mỉ", syn: "complex, intricate", ipa: "/ɪˈlæb.ər.ət/" }
+    ];
+
+    // Build vocabulary table
+    const tbody = document.getElementById("vocab-table-body");
+    fullVocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip system (same as before)
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = fullVocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b>
+                    <i>${entry.ipa}</i><br>
+                    🇬🇧 ${entry.en}<br>
+                    🇻🇳 ${entry.vn}<br>
+                    <div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        }
+        return `<b>🔍 ${wordKey}</b><br>Academic term.`;
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(getTooltipContent(word), target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) el.addEventListener('click', () => { window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(word); utterance.lang = 'en-GB'; window.speechSynthesis.speak(utterance); });
+    });
+
+    // ---------- QUIZ (20 MCQs + 2x10 matching + 10 fill-in-the-blanks) ----------
+    const targetWordList = [
+        "camouflage", "convincing", "astonishing", "predator", "pursue",
+        "disguise", "costume", "conspicuous", "evolve", "parasite",
+        "mimicry", "defence", "encounter", "mimic", "edible",
+        "imitation", "hesitate", "precise", "absorbed", "imitate"
+    ];
+    const definitionMap = {
+        camouflage: "hiding by blending into surroundings",
+        convincing: "capable of causing someone to believe something is true",
+        astonishing: "very surprising; causing great amazement",
+        predator: "an animal that hunts and kills other animals for food",
+        pursue: "to follow in order to catch or attack",
+        disguise: "to alter appearance to hide identity",
+        costume: "a set of clothes worn to look like something else",
+        conspicuous: "easily seen or noticeable",
+        evolve: "to develop gradually over time",
+        parasite: "an organism that lives on or in a host and benefits at the host's expense",
+        mimicry: "close external resemblance of one organism to another",
+        defence: "the action of defending from attack",
+        encounter: "an unexpected meeting or experience",
+        mimic: "to copy or imitate closely",
+        edible: "safe to eat",
+        imitation: "a copy or act of copying",
+        hesitate: "to pause before doing something due to uncertainty",
+        precise: "exact, accurate",
+        absorbed: "fully engaged or engrossed",
+        imitate: "to copy or emulate"
+    };
+
+    // 20 MCQs
+    let mcqItems = targetWordList.map((word, idx) => {
+        let opts = [definitionMap[word]];
+        let otherDefs = Object.values(definitionMap).filter(d => d !== definitionMap[word]);
+        for (let i = otherDefs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [otherDefs[i], otherDefs[j]] = [otherDefs[j], otherDefs[i]]; }
+        opts.push(...otherDefs.slice(0, 3));
+        for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+        return { id: idx, word, q: `What is the meaning of “${word}”?`, correct: definitionMap[word], opts, answered: false };
+    });
+
+    // Split target words into two groups for matching (10 each)
+    const groupA = targetWordList.slice(0, 10);
+    const groupB = targetWordList.slice(10, 20);
+    const matchingPairsA = groupA.map(word => ({ word, definition: definitionMap[word] }));
+    const matchingPairsB = groupB.map(word => ({ word, definition: definitionMap[word] }));
+
+    // Fill-in-the-blank sentences (10)
+    const fillSentences = [
+        { text: "Many animals use __________ to hide from predators.", correct: "camouflage" },
+        { text: "The hawk moth caterpillar's markings make predators __________ before attacking.", correct: "hesitate" },
+        { text: "The harmless harlequin snake eel __________ the appearance of the toxic sea krait.", correct: "mimics" },
+        { text: "Young frogmouth chicks are highly __________ when they first leave the nest.", correct: "conspicuous" },
+        { text: "The fangblenny fish eats __________ off larger fish while mimicking cleaner wrasse.", correct: "parasites" },
+        { text: "Through natural selection, species __________ over many generations.", correct: "evolve" },
+        { text: "A chameleon gecko's tail __________ the predator while the gecko escapes.", correct: "distracts" },
+        { text: "The cuttlefish uses __________ to instantly change colour and texture.", correct: "camouflage" },
+        { text: "Batesian __________ involves harmless species imitating dangerous ones.", correct: "mimicry" },
+        { text: "The caterpillar's __________ of a snake's eyes is enough to startle a predator.", correct: "imitation" }
+    ];
+    // For each fill, we need options: correct + 3 random other words from targetWordList (excluding correct)
+    fillSentences.forEach((item, idx) => {
+        let opts = [item.correct];
+        let others = targetWordList.filter(w => w !== item.correct);
+        for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
+        opts.push(...others.slice(0, 3));
+        for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+        item.options = opts;
+        item.answered = false;
+        item.selected = "";
+    });
+
+    let matchingSubmittedA = false, matchingScoreA = 0, matchingSelectionsA = new Array(matchingPairsA.length).fill("");
+    let matchingSubmittedB = false, matchingScoreB = 0, matchingSelectionsB = new Array(matchingPairsB.length).fill("");
+    let mcqCorrect = 0;
+    let fillCorrect = 0;
+
+    const totalPossible = mcqItems.length + matchingPairsA.length + matchingPairsB.length + fillSentences.length; // 20+10+10+10 = 50
+
+    function formatVocabDetails(word) {
+        const info = fullVocabulary.find(v => v.w.toLowerCase() === word.toLowerCase());
+        if (info) return `<div style="margin-top:8px; border-top:1px solid #e2e9f0; padding-top:6px;"><strong>📖 ${info.w}</strong><br>🇬🇧 ${info.en}<br>🇻🇳 ${info.vn}<br>🔊 ${info.ipa}<br>🔁 ${info.syn}</div>`;
+        return `<div style="margin-top:8px;">—</div>`;
+    }
+
+    function handleMCQ(item, selected, btn, card, expDiv) {
+        if (item.answered) return;
+        item.answered = true;
+        const isCorrect = (selected === item.correct);
+        if (isCorrect) { btn.classList.add('correct'); mcqCorrect++; }
+        else { btn.classList.add('wrong'); card.querySelectorAll('.opt').forEach(b => { if (b.innerText === item.correct) b.classList.add('correct'); }); }
+        card.querySelectorAll('.opt').forEach(b => b.disabled = true);
+        let explanationHtml = `<div><strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong></div><div><strong>Your choice:</strong> ${selected}${formatVocabDetails(selected)}</div>`;
+        if (!isCorrect) explanationHtml += `<div style="margin-top:10px;"><strong>✔ Correct answer:</strong> ${item.correct}${formatVocabDetails(item.correct)}</div>`;
+        expDiv.innerHTML = explanationHtml;
+        expDiv.style.display = 'block';
+        updateTotalScore();
+    }
+
+    function handleFill(item, selected, selectEl, detailDiv) {
+        if (item.answered) return;
+        item.answered = true;
+        item.selected = selected;
+        const isCorrect = (selected === item.correct);
+        if (isCorrect) { fillCorrect++; selectEl.style.borderColor = "#2c9c6e"; selectEl.style.backgroundColor = "#d9f0e3"; }
+        else { selectEl.style.borderColor = "#e06c7c"; selectEl.style.backgroundColor = "#ffe6ea"; }
+        selectEl.disabled = true;
+        let explanationHtml = `<div><strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong></div><div><strong>Your choice:</strong> ${selected}${formatVocabDetails(selected)}</div>`;
+        if (!isCorrect) explanationHtml += `<div style="margin-top:10px;"><strong>✔ Correct answer:</strong> ${item.correct}${formatVocabDetails(item.correct)}</div>`;
+        detailDiv.innerHTML = explanationHtml;
+        detailDiv.style.display = 'block';
+        updateTotalScore();
+    }
+
+    function renderMatchingSection(title, pairs, selections, submittedFlag, scoreVar, onUpdate, container) {
+        const titleDiv = document.createElement('div'); titleDiv.className = 'section-title'; titleDiv.innerHTML = title; container.appendChild(titleDiv);
+        const matchCard = document.createElement('div'); matchCard.className = 'quiz-card';
+        const grid = document.createElement('div'); grid.className = 'matching-grid';
+        const shuffled = [...pairs];
+        for (let i=shuffled.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]; }
+        shuffled.forEach((pair) => {
+            const originalIndex = pairs.findIndex(p => p.word === pair.word);
+            const row = document.createElement('div'); row.className = 'match-row';
+            const headerDiv = document.createElement('div'); headerDiv.className = 'match-row-header';
+            const wordSpan = document.createElement('span'); wordSpan.className = 'match-word'; wordSpan.innerHTML = `<strong>${pair.word}</strong>`;
+            const select = document.createElement('select'); select.className = 'match-select';
+            select.innerHTML = `<option value="">-- Select meaning --</option>`;
+            pairs.forEach(defItem => { select.innerHTML += `<option value="${defItem.definition}">${defItem.definition}</option>`; });
+            if (submittedFlag) select.disabled = true;
+            if (selections[originalIndex]) select.value = selections[originalIndex];
+            select.addEventListener('change', (e) => { if (!submittedFlag) selections[originalIndex] = e.target.value; });
+            headerDiv.appendChild(wordSpan); headerDiv.appendChild(select); row.appendChild(headerDiv);
+            const detailDiv = document.createElement('div'); detailDiv.className = 'match-detail'; row.appendChild(detailDiv); grid.appendChild(row);
+        });
+        matchCard.appendChild(grid);
+        const submitBtn = document.createElement('button'); submitBtn.innerText = submittedFlag ? "✔ Matching Completed" : "Submit Matching"; submitBtn.className = 'matching-submit';
+        if (submittedFlag) submitBtn.disabled = true;
+        submitBtn.onclick = () => {
+            if (submittedFlag) return;
+            let score = 0;
+            const rows = grid.querySelectorAll('.match-row');
+            rows.forEach((row, idx) => {
+                const select = row.querySelector('.match-select'); const selectedDef = select.value;
+                const wordSpan = row.querySelector('.match-word strong').innerText;
+                const originalPair = pairs.find(p => p.word === wordSpan);
+                const detailDiv = row.querySelector('.match-detail');
+                const vocabInfo = fullVocabulary.find(v => v.w.toLowerCase() === originalPair.word);
+                if (selectedDef === originalPair.definition) {
+                    score++;
+                    detailDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#2c9c6e;"></i> ✅ Correct! <b>${originalPair.word}</b> → ${originalPair.definition}<br>📖 ${vocabInfo.en}<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`;
+                } else {
+                    detailDiv.innerHTML = `<i class="fas fa-times-circle" style="color:#d45c8c;"></i> ❌ Incorrect. Correct: ${originalPair.definition}<br><b>${originalPair.word}</b> (${vocabInfo.en})<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`;
+                }
+                detailDiv.classList.add('show'); select.disabled = true;
+            });
+            onUpdate(score);
+            submitBtn.innerText = "Matching Completed"; submitBtn.disabled = true;
+            updateTotalScore();
+        };
+        matchCard.appendChild(submitBtn); container.appendChild(matchCard);
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+
+        // Part 1: MCQs
+        const title1 = document.createElement('div'); title1.className = 'section-title'; title1.innerHTML = `<i class="fas fa-list-ul"></i> 📖 PART 1: Definition MCQs (20 words)`;
+        container.appendChild(title1);
+        mcqItems.forEach((item, idx) => {
+            const card = document.createElement('div'); card.className = 'quiz-card';
+            const qP = document.createElement('p'); qP.style.fontWeight = "600"; qP.style.fontSize = "0.85rem"; qP.innerHTML = `<b>${idx+1}. ${item.q}</b>`;
+            card.appendChild(qP);
+            const optsDiv = document.createElement('div'); const expDiv = document.createElement('div'); expDiv.className = 'explanation';
+            item.opts.forEach(opt => {
+                const btn = document.createElement('button'); btn.className = 'opt'; btn.innerText = opt;
+                btn.onclick = () => handleMCQ(item, opt, btn, card, expDiv);
+                optsDiv.appendChild(btn);
+            });
+            card.appendChild(optsDiv); card.appendChild(expDiv); container.appendChild(card);
+        });
+
+        // Part 2 & 3: Matching (two sets of 10)
+        renderMatchingSection("🔗 PART 2: Matching A (10 words)", matchingPairsA, matchingSelectionsA, matchingSubmittedA, (score) => { matchingScoreA = score; matchingSubmittedA = true; }, container);
+        renderMatchingSection("🔗 PART 3: Matching B (10 words)", matchingPairsB, matchingSelectionsB, matchingSubmittedB, (score) => { matchingScoreB = score; matchingSubmittedB = true; }, container);
+
+        // Part 4: Fill in the blanks
+        const title4 = document.createElement('div'); title4.className = 'section-title'; title4.innerHTML = `<i class="fas fa-edit"></i> 📝 PART 4: Complete the sentences (10 blanks)`;
+        container.appendChild(title4);
+        fillSentences.forEach((item, idx) => {
+            const card = document.createElement('div'); card.className = 'quiz-card';
+            const sentenceP = document.createElement('p'); sentenceP.style.fontWeight = "500"; sentenceP.style.fontSize = "0.85rem";
+            sentenceP.innerHTML = `<b>${idx+1}.</b> ${item.text.replace("__________", "________")} `;
+            const select = document.createElement('select'); select.className = 'fill-select'; select.style.marginLeft = "8px";
+            select.innerHTML = `<option value="">-- choose --</option>`;
+            item.options.forEach(opt => { select.innerHTML += `<option value="${opt}">${opt}</option>`; });
+            if (item.answered) { select.disabled = true; if (item.selected) select.value = item.selected; }
+            const detailDiv = document.createElement('div'); detailDiv.className = 'explanation';
+            const wrapper = document.createElement('div'); wrapper.style.display = "flex"; wrapper.style.alignItems = "center"; wrapper.style.flexWrap = "wrap";
+            wrapper.appendChild(sentenceP); wrapper.appendChild(select);
+            card.appendChild(wrapper); card.appendChild(detailDiv);
+            select.addEventListener('change', (e) => { if (!item.answered) handleFill(item, e.target.value, select, detailDiv); });
+            container.appendChild(card);
+        });
+        updateTotalScore();
+    }
+
+    function updateTotalScore() {
+        const totalMatch = (matchingSubmittedA ? matchingScoreA : 0) + (matchingSubmittedB ? matchingScoreB : 0);
+        const totalCorrect = mcqCorrect + totalMatch + fillCorrect;
+        document.getElementById('scoreDisplay').innerText = `${totalCorrect} / ${totalPossible}`;
+    }
+
+    function resetFullQuiz() {
+        mcqItems.forEach(i => i.answered = false);
+        mcqCorrect = 0;
+        matchingSelectionsA.fill(""); matchingSubmittedA = false; matchingScoreA = 0;
+        matchingSelectionsB.fill(""); matchingSubmittedB = false; matchingScoreB = 0;
+        fillSentences.forEach(i => { i.answered = false; i.selected = ""; });
+        fillCorrect = 0;
+        renderQuiz();
+    }
+
+    renderQuiz();
+    document.getElementById('resetQuizBtn').addEventListener('click', resetFullQuiz);
+</script>
+</body>
+</html>
